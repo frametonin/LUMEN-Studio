@@ -1,562 +1,737 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f5f2ec">
-<title>LUMEN Studio — Your Vision. Your Color.</title>
+<title>LUMEN Studio — Film for everyday</title>
 
 <style>
-:root{
-  --bg:#f5f2ec;
-  --white:#fff;
-  --ink:#292723;
-  --muted:#918b80;
-  --brown:#a68c70;
-  --line:#e7e1d7;
+:root {
+  --bg: #f5f2ec;
+  --paper: #fffefa;
+  --ink: #292723;
+  --muted: #89847b;
+  --line: #e6e0d6;
+  --accent: #a68c70;
 }
-*{box-sizing:border-box}
-body{
-  margin:0;background:var(--bg);color:var(--ink);
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
 }
-button{font:inherit;cursor:pointer}
-header{
-  height:72px;padding:0 6%;display:flex;
-  align-items:center;justify-content:space-between;
-  border-bottom:1px solid var(--line);
+button { font: inherit; cursor: pointer; }
+.app {
+  max-width: 680px;
+  margin: auto;
+  min-height: 100vh;
+  padding: 24px 20px 50px;
 }
-.logo{font-family:Georgia,serif;font-size:27px;letter-spacing:3px}
-.header-note{font-size:10px;letter-spacing:2px;color:var(--muted)}
-main{max-width:1100px;margin:auto;padding:48px 20px 85px}
-.intro{text-align:center;margin-bottom:35px}
-.eyebrow{font-size:10px;letter-spacing:3px;color:var(--brown)}
-h1{
-  font-family:Georgia,serif;font-weight:400;
-  font-size:clamp(36px,7vw,58px);margin:14px 0;
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0 26px;
 }
-.subtitle{font-size:13px;color:var(--muted);line-height:1.7}
-.studio{
-  background:white;border:1px solid var(--line);
-  border-radius:18px;padding:18px;max-width:850px;margin:auto;
+.brand {
+  font-family: Georgia, serif;
+  font-size: 25px;
+  letter-spacing: 4px;
 }
-.upload-area{
-  min-height:310px;background:#f8f6f1;
-  border:1px dashed #c9bdad;border-radius:12px;
-  display:flex;align-items:center;justify-content:center;
-  overflow:hidden;
+.brand small {
+  display: block;
+  margin-top: 4px;
+  font-family: sans-serif;
+  font-size: 8px;
+  letter-spacing: 3px;
+  color: var(--muted);
 }
-.upload-content{text-align:center;padding:30px}
-.upload-icon{font-size:38px}
-.upload-content h2{font-family:Georgia,serif;font-weight:400;font-size:24px}
-.upload-content p{font-size:12px;color:var(--muted);line-height:1.7}
-.primary{
-  background:var(--ink);color:white;border:0;
-  border-radius:7px;padding:14px 22px;
-  font-size:11px;letter-spacing:1px;
+.version {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--muted);
 }
-.secondary{
-  background:white;border:1px solid var(--line);
-  color:var(--ink);border-radius:7px;padding:13px;
-  font-size:11px;letter-spacing:.5px;
+.intro { margin: 8px 0 22px; }
+.intro h1 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-size: 30px;
+  margin: 0 0 8px;
 }
-#photo{display:none}
-#preview{
-  display:none;width:100%;max-height:580px;
-  object-fit:contain;touch-action:pan-y;
-  user-select:none;-webkit-user-select:none;
+.intro p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 0;
 }
-.controls{display:none}
-.section-label{
-  display:flex;justify-content:space-between;
-  align-items:center;margin:25px 0 13px;
-  font-size:10px;letter-spacing:1.5px;
+.preview-wrap {
+  position: relative;
+  background: #292723;
+  border-radius: 5px;
+  overflow: hidden;
+  min-height: 250px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
-.section-label span:last-child{color:var(--muted);font-size:9px}
-.presets{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.preset{
-  border:1px solid var(--line);background:white;
-  padding:0;border-radius:9px;overflow:hidden;
-  text-align:left;color:var(--ink);
+#preview {
+  display: none;
+  width: 100%;
+  height: auto;
+  max-height: 66vh;
+  object-fit: contain;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
-.preset.active{border:2px solid var(--brown)}
-.swatch{height:75px;display:block}
-.preset-name{display:block;padding:10px;font-size:11px}
-.preset-desc{
-  display:block;padding:0 10px 10px;
-  font-size:9px;color:var(--muted);line-height:1.4;
+.empty {
+  text-align: center;
+  padding: 55px 20px;
+  color: #e9e3d9;
 }
-.action-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
-.action-row button{width:100%}
-.compare-hint{
-  text-align:center;font-size:10px;color:var(--muted);
-  margin-top:12px;letter-spacing:1px;
+.empty .camera { font-size: 28px; margin-bottom: 15px; }
+.empty strong {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 19px;
+  font-weight: 400;
+  margin-bottom: 7px;
 }
-#status{
-  text-align:center;font-size:11px;
-  color:var(--muted);margin-top:15px;line-height:1.6;
+.empty span { font-size: 11px; color: #bcb4a8; }
+.preview-label {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  background: rgba(25,24,22,.65);
+  color: white;
+  padding: 7px 10px;
+  border-radius: 2px;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  display: none;
+  pointer-events: none;
 }
-footer{
-  text-align:center;padding:25px;color:var(--muted);
-  font-size:10px;letter-spacing:2px;
+.compare-hint {
+  text-align: center;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: .7px;
+  padding: 11px 0 18px;
 }
-@media(min-width:650px){
-  .presets{grid-template-columns:repeat(6,1fr)}
-  .swatch{height:90px}
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 22px 0 13px;
+}
+.section-head h2 {
+  font-family: Georgia, serif;
+  font-size: 19px;
+  font-weight: 400;
+  margin: 0;
+}
+.section-head span {
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 1.3px;
+}
+.presets {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+}
+.preset {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  padding: 0;
+  text-align: left;
+  color: var(--ink);
+  border-radius: 3px;
+  overflow: hidden;
+  transition: .2s;
+}
+.preset.active {
+  border: 1px solid var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.swatch {
+  height: 53px;
+  position: relative;
+  overflow: hidden;
+}
+.swatch:before, .swatch:after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(1px);
+}
+.swatch:before {
+  width: 65px; height: 65px;
+  background: rgba(255,255,255,.2);
+  left: -10px; top: -24px;
+}
+.swatch:after {
+  width: 48px; height: 48px;
+  background: rgba(0,0,0,.12);
+  right: -8px; bottom: -22px;
+}
+.preset-name {
+  display: block;
+  padding: 9px 8px 3px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.preset-desc {
+  display: block;
+  padding: 0 8px 10px;
+  font-size: 9px;
+  color: var(--muted);
+}
+.preset[data-preset="lumen35"] .preset-name {
+  color: #927453;
+}
+.preset[data-preset="lumen35"] .swatch {
+  background: linear-gradient(135deg,#d8b88f,#927b62 55%,#45413a);
+}
+.preset[data-preset="portra"] .swatch {
+  background: linear-gradient(135deg,#e9c6a2,#b78d70,#59665a);
+}
+.preset[data-preset="classic"] .swatch {
+  background: linear-gradient(135deg,#d8d0b9,#8b806d,#363a34);
+}
+.preset[data-preset="moody"] .swatch {
+  background: linear-gradient(135deg,#7f8177,#4d514e,#272a2a);
+}
+.preset[data-preset="warm"] .swatch {
+  background: linear-gradient(135deg,#f2c99b,#c58b59,#74513d);
+}
+.preset[data-preset="clean"] .swatch {
+  background: linear-gradient(135deg,#f1eee6,#b7b7ad,#737c7a);
+}
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 10px;
+  margin-top: 25px;
+}
+.action {
+  border: 1px solid var(--ink);
+  padding: 15px 10px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+.action.primary {
+  background: var(--ink);
+  color: white;
+}
+.action:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+.quality-note {
+  text-align: center;
+  color: var(--muted);
+  font-size: 9px;
+  line-height: 1.6;
+  margin-top: 14px;
+}
+.loading {
+  display: none;
+  font-size: 11px;
+  text-align: center;
+  padding: 13px;
+  color: var(--muted);
+}
+footer {
+  text-align: center;
+  margin-top: 45px;
+  color: #aaa398;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+input[type=file] { display: none; }
+@media (max-width: 390px) {
+  .app { padding-left: 14px; padding-right: 14px; }
+  .preset-desc { font-size: 8px; }
 }
 </style>
 </head>
 
 <body>
+<div class="app">
+  <header>
+    <div class="brand">LUMEN<small>STUDIO · FILM FOR EVERYDAY</small></div>
+    <div class="version">BETA 02</div>
+  </header>
 
-<header>
-  <div class="logo">LUMEN.</div>
-  <div class="header-note">YOUR VISION. YOUR COLOR.</div>
-</header>
-
-<main>
   <section class="intro">
-    <div class="eyebrow">A CINEMATIC PHOTO STUDIO</div>
-    <h1>Make every frame<br><i>feel timeless.</i></h1>
-    <p class="subtitle">
-      Your photographs, reimagined through color.<br>
-      Choose your tone. Create your mood.
-    </p>
+    <h1>Give your moments a film.</h1>
+    <p>A little warmth. A little nostalgia. Your everyday, in a different light.</p>
   </section>
 
-  <section class="studio">
-
-    <div class="upload-area">
-      <div class="upload-content" id="uploadContent">
-        <div class="upload-icon">✧</div>
-        <h2>Begin with a photograph.</h2>
-        <p>Choose an image from your gallery<br>
-        and let LUMEN create its atmosphere.</p>
-        <button class="primary" id="initialUpload">
-          UPLOAD PHOTO
-        </button>
-      </div>
-      <img id="preview" alt="LUMEN photo preview" draggable="false">
+  <div class="preview-wrap" id="previewWrap">
+    <div class="empty" id="emptyState">
+      <div class="camera">◉</div>
+      <strong>Your photograph, reimagined.</strong>
+      <span>Upload a photo to begin your film experience.</span>
     </div>
+    <canvas id="preview"></canvas>
+    <div class="preview-label" id="previewLabel">LUMEN ORIGINAL</div>
+  </div>
 
-    <input id="photo" type="file" accept="image/*">
+  <div class="compare-hint" id="compareHint">
+    PRESS AND HOLD THE PHOTO TO COMPARE
+  </div>
 
-    <section class="controls" id="controls">
+  <div class="section-head">
+    <h2>Choose your film</h2>
+    <span>01 / PRESETS</span>
+  </div>
 
-      <div class="section-label">
-        <span>CHOOSE YOUR COLOR</span>
-        <span>06 SIGNATURE PRESETS</span>
-      </div>
+  <div class="presets">
+    <button class="preset active" data-preset="lumen35">
+      <div class="swatch"></div>
+      <span class="preset-name">LUMEN 35</span>
+      <span class="preset-desc">Everyday analog</span>
+    </button>
+    <button class="preset" data-preset="portra">
+      <div class="swatch"></div>
+      <span class="preset-name">Portra</span>
+      <span class="preset-desc">Soft portrait</span>
+    </button>
+    <button class="preset" data-preset="classic">
+      <div class="swatch"></div>
+      <span class="preset-name">Classic</span>
+      <span class="preset-desc">Timeless film</span>
+    </button>
+    <button class="preset" data-preset="moody">
+      <div class="swatch"></div>
+      <span class="preset-name">Moody</span>
+      <span class="preset-desc">Deep shadows</span>
+    </button>
+    <button class="preset" data-preset="warm">
+      <div class="swatch"></div>
+      <span class="preset-name">Warm</span>
+      <span class="preset-desc">Golden hour</span>
+    </button>
+    <button class="preset" data-preset="clean">
+      <div class="swatch"></div>
+      <span class="preset-name">Clean</span>
+      <span class="preset-desc">Natural light</span>
+    </button>
+  </div>
 
-      <div class="presets">
+  <div class="loading" id="loading">Developing your photograph...</div>
 
-        <button class="preset active" data-preset="portra">
-          <span class="swatch" style="background:linear-gradient(135deg,#d8ad80,#856044)"></span>
-          <span class="preset-name">Portra</span>
-          <span class="preset-desc">Warm film tones</span>
-        </button>
+  <div class="actions">
+    <button class="action" id="uploadBtn">＋ UPLOAD PHOTO</button>
+    <button class="action primary" id="saveBtn" disabled>↓ SAVE PHOTO</button>
+  </div>
+  <input type="file" id="fileInput" accept="image/*">
 
-        <button class="preset" data-preset="classic">
-          <span class="swatch" style="background:linear-gradient(135deg,#9eaa91,#405e65)"></span>
-          <span class="preset-name">Classic</span>
-          <span class="preset-desc">Muted editorial</span>
-        </button>
+  <p class="quality-note">
+    Your original photo stays untouched.<br>
+    LUMEN develops a new version every time you choose a preset.
+  </p>
 
-        <button class="preset" data-preset="moody">
-          <span class="swatch" style="background:linear-gradient(135deg,#655b53,#202d30)"></span>
-          <span class="preset-name">Moody</span>
-          <span class="preset-desc">Dark cinema</span>
-        </button>
-
-        <button class="preset" data-preset="warm">
-          <span class="swatch" style="background:linear-gradient(135deg,#efbd70,#a14e2c)"></span>
-          <span class="preset-name">Warm</span>
-          <span class="preset-desc">Golden cinema</span>
-        </button>
-
-        <button class="preset" data-preset="vintage">
-          <span class="swatch" style="background:linear-gradient(135deg,#c1a47e,#77634c)"></span>
-          <span class="preset-name">Vintage</span>
-          <span class="preset-desc">Analog 35mm</span>
-        </button>
-
-        <button class="preset" data-preset="clean">
-          <span class="swatch" style="background:linear-gradient(135deg,#eee8dc,#aaa69b)"></span>
-          <span class="preset-name">Clean</span>
-          <span class="preset-desc">Luxury editorial</span>
-        </button>
-
-      </div>
-
-      <div class="section-label">
-        <span>YOUR PHOTOGRAPH</span>
-        <span>HIGH QUALITY EXPORT</span>
-      </div>
-
-      <div class="action-row">
-        <button class="secondary" id="uploadAnother">
-          ↗ UPLOAD ANOTHER
-        </button>
-        <button class="primary" id="saveBtn">
-          SAVE IMAGE ↓
-        </button>
-      </div>
-
-      <div class="compare-hint">
-        PRESS AND HOLD THE PHOTO TO SEE ORIGINAL
-      </div>
-
-    </section>
-
-    <div id="status">Your original photograph stays untouched.</div>
-  </section>
-</main>
-
-<footer>LUMEN STUDIO · PHOTOGRAPHY THROUGH COLOR</footer>
-
-<canvas id="canvas" style="display:none"></canvas>
+  <footer>LUMEN STUDIO · MADE FOR YOUR MOMENTS</footer>
+</div>
 
 <script>
-const photoInput = document.getElementById('photo');
-const preview = document.getElementById('preview');
-const uploadContent = document.getElementById('uploadContent');
-const controls = document.getElementById('controls');
-const canvas = document.getElementById('canvas');
-const ctx = canvas.getContext('2d',{willReadFrequently:true});
-const status = document.getElementById('status');
+const canvas = document.getElementById("preview");
+const ctx = canvas.getContext("2d", { willReadFrequently: true });
+const fileInput = document.getElementById("fileInput");
+const uploadBtn = document.getElementById("uploadBtn");
+const saveBtn = document.getElementById("saveBtn");
+const emptyState = document.getElementById("emptyState");
+const previewLabel = document.getElementById("previewLabel");
+const loading = document.getElementById("loading");
+const compareHint = document.getElementById("compareHint");
 
-let original = null;
-let currentPreset = 'portra';
-let comparing = false;
-let originalUrl = null;
-let renderVersion = 0;
+let sourceImage = null;
+let activePreset = "lumen35";
+let originalWidth = 0;
+let originalHeight = 0;
+let previewScale = 1;
+let isComparing = false;
+let currentObjectUrl = null;
 
-const presets = {
-  portra:{
-    exposure:.05,contrast:1.15,saturation:.88,
-    red:1.10,green:1.02,blue:.90,
-    fade:.025,warm:.20,cool:.015,
-    grain:.018,vignette:.15,gamma:.97,
-    highlight:.12,shadow:.04
+const settings = {
+  lumen35: {
+    exposure: 1.025, contrast: 1.075, saturation: 0.91,
+    warmth: 0.045, fade: 0.035, grain: 0.032,
+    vignette: 0.20, shadowCool: 0.018, highlightWarm: 0.035,
+    curve: 0.12
   },
-  classic:{
-    exposure:.01,contrast:1.25,saturation:.72,
-    red:.96,green:1.05,blue:1.12,
-    fade:.015,warm:.015,cool:.15,
-    grain:.015,vignette:.20,gamma:.94,
-    highlight:.03,shadow:.12
+  portra: {
+    exposure: 1.035, contrast: 0.94, saturation: 0.91,
+    warmth: 0.055, fade: 0.045, grain: 0.018,
+    vignette: 0.08, shadowCool: 0.005, highlightWarm: 0.025,
+    curve: 0.06
   },
-  moody:{
-    exposure:-.13,contrast:1.38,saturation:.77,
-    red:1.06,green:.96,blue:.94,
-    fade:0,warm:.13,cool:.22,
-    grain:.028,vignette:.36,gamma:.91,
-    highlight:.15,shadow:.18
+  classic: {
+    exposure: 1.00, contrast: 1.08, saturation: 0.78,
+    warmth: 0.025, fade: 0.025, grain: 0.035,
+    vignette: 0.19, shadowCool: 0.012, highlightWarm: 0.02,
+    curve: 0.13
   },
-  warm:{
-    exposure:.08,contrast:1.24,saturation:1.08,
-    red:1.19,green:1.06,blue:.82,
-    fade:.015,warm:.30,cool:0,
-    grain:.018,vignette:.20,gamma:.95,
-    highlight:.24,shadow:.02
+  moody: {
+    exposure: 0.94, contrast: 1.20, saturation: 0.82,
+    warmth: 0.015, fade: 0.01, grain: 0.025,
+    vignette: 0.28, shadowCool: 0.035, highlightWarm: 0.012,
+    curve: 0.18
   },
-  vintage:{
-    exposure:.06,contrast:1.02,saturation:.73,
-    red:1.12,green:1.02,blue:.86,
-    fade:.16,warm:.20,cool:.01,
-    grain:.065,vignette:.27,gamma:1.02,
-    highlight:.12,shadow:.05
+  warm: {
+    exposure: 1.045, contrast: 1.02, saturation: 1.03,
+    warmth: 0.095, fade: 0.035, grain: 0.025,
+    vignette: 0.12, shadowCool: 0.005, highlightWarm: 0.06,
+    curve: 0.09
   },
-  clean:{
-    exposure:.08,contrast:1.12,saturation:.91,
-    red:1.04,green:1.02,blue:.98,
-    fade:.025,warm:.04,cool:0,
-    grain:.003,vignette:.07,gamma:.98,
-    highlight:.03,shadow:.01
+  clean: {
+    exposure: 1.04, contrast: 0.98, saturation: 0.96,
+    warmth: 0.005, fade: 0.005, grain: 0.005,
+    vignette: 0.025, shadowCool: 0, highlightWarm: 0,
+    curve: 0.035
   }
 };
 
-function clamp(value){
-  return Math.max(0,Math.min(255,value));
-}
+uploadBtn.addEventListener("click", () => fileInput.click());
 
-function render(){
-  if(!original)return;
+fileInput.addEventListener("change", (event) => {
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
 
-  const version = ++renderVersion;
-  const p = presets[currentPreset];
-  const maxSize = 2400;
-
-  const scale = Math.min(
-    1,
-    maxSize / Math.max(original.width,original.height)
-  );
-
-  canvas.width = Math.round(original.width*scale);
-  canvas.height = Math.round(original.height*scale);
-
-  ctx.drawImage(original,0,0,canvas.width,canvas.height);
-
-  const image = ctx.getImageData(
-    0,0,canvas.width,canvas.height
-  );
-
-  const data = image.data;
-  const width = canvas.width;
-  const height = canvas.height;
-  const centerX = width/2;
-  const centerY = height/2;
-  const maxDistance = Math.sqrt(centerX**2+centerY**2);
-
-  const exposure = Math.pow(2,p.exposure);
-  const fade = p.fade*255;
-
-  for(let y=0;y<height;y++){
-    for(let x=0;x<width;x++){
-
-      const i=(y*width+x)*4;
-
-      let r=data[i]*exposure;
-      let g=data[i+1]*exposure;
-      let b=data[i+2]*exposure;
-
-      // Contrast
-      r=128+(r-128)*p.contrast;
-      g=128+(g-128)*p.contrast;
-      b=128+(b-128)*p.contrast;
-
-      // Gamma
-      r=255*Math.pow(Math.max(0,r/255),p.gamma);
-      g=255*Math.pow(Math.max(0,g/255),p.gamma);
-      b=255*Math.pow(Math.max(0,b/255),p.gamma);
-
-      // RGB color grading
-      r*=p.red;
-      g*=p.green;
-      b*=p.blue;
-
-      // Saturation
-      const lum=.299*r+.587*g+.114*b;
-
-      r=lum+(r-lum)*p.saturation;
-      g=lum+(g-lum)*p.saturation;
-      b=lum+(b-lum)*p.saturation;
-
-      // Warm highlights
-      const highlights=Math.max(0,(lum-105)/150);
-
-      r+=highlights*p.warm*75;
-      g+=highlights*p.warm*30;
-      b-=highlights*p.warm*42;
-
-      // Cool shadows
-      const shadows=Math.max(0,(145-lum)/145);
-
-      r-=shadows*p.cool*38;
-      g+=shadows*p.cool*8;
-      b+=shadows*p.cool*65;
-
-      // Highlight roll-off
-      const bright=Math.max(0,(lum-180)/75);
-      r-=bright*p.highlight*20;
-      g-=bright*p.highlight*16;
-      b-=bright*p.highlight*10;
-
-      // Shadow tint
-      r-=shadows*p.shadow*8;
-      g+=shadows*p.shadow*4;
-      b+=shadows*p.shadow*10;
-
-      // Film fade
-      r=r*(1-p.fade*.45)+fade;
-      g=g*(1-p.fade*.45)+fade;
-      b=b*(1-p.fade*.45)+fade*.9;
-
-      // Vignette
-      const dx=(x-centerX)/centerX;
-      const dy=(y-centerY)/centerY;
-      const distance=Math.sqrt(dx*dx+dy*dy)/Math.sqrt(2);
-      const vignette=1-p.vignette*Math.pow(distance,2.2);
-
-      r*=vignette;
-      g*=vignette;
-      b*=vignette;
-
-      // Fine analog grain
-      const noise=(Math.random()-.5)*p.grain*255;
-      r+=noise;
-      g+=noise;
-      b+=noise;
-
-      data[i]=clamp(r);
-      data[i+1]=clamp(g);
-      data[i+2]=clamp(b);
-    }
-  }
-
-  if(version!==renderVersion)return;
-
-  ctx.putImageData(image,0,0);
-
-  preview.src=canvas.toDataURL('image/jpeg',.96);
-
-  status.textContent=
-    currentPreset.toUpperCase()+' · CINEMATIC COLOR GRADING';
-}
-
-// Upload and replace image
-function openUpload(){
-  photoInput.click();
-}
-
-document.getElementById('initialUpload')
-  .addEventListener('click',openUpload);
-
-document.getElementById('uploadAnother')
-  .addEventListener('click',openUpload);
-
-photoInput.addEventListener('change',e=>{
-  const file=e.target.files[0];
-  if(!file)return;
-
-  if(!file.type.startsWith('image/')){
-    status.textContent='Please select a valid image.';
-    photoInput.value='';
+  if (!file.type.startsWith("image/")) {
+    alert("Please choose an image file.");
     return;
   }
 
-  const reader=new FileReader();
+  if (currentObjectUrl) URL.revokeObjectURL(currentObjectUrl);
+  currentObjectUrl = URL.createObjectURL(file);
 
-  reader.onload=()=>{
-    const img=new Image();
+  const image = new Image();
+  image.onload = () => {
+    sourceImage = image;
+    originalWidth = image.naturalWidth;
+    originalHeight = image.naturalHeight;
 
-    img.onload=()=>{
-      original=img;
-      comparing=false;
-      currentPreset='portra';
+    emptyState.style.display = "none";
+    canvas.style.display = "block";
+    previewLabel.style.display = "block";
+    saveBtn.disabled = false;
+    compareHint.textContent = "PRESS AND HOLD THE PHOTO TO COMPARE";
 
-      if(originalUrl)URL.revokeObjectURL(originalUrl);
-
-      originalUrl=reader.result;
-
-      preview.style.display='block';
-      uploadContent.style.display='none';
-      controls.style.display='block';
-
-      document.querySelectorAll('.preset').forEach(btn=>{
-        btn.classList.toggle(
-          'active',
-          btn.dataset.preset==='portra'
-        );
-      });
-
-      render();
-      status.textContent='New photograph loaded · PORTRA selected.';
-    };
-
-    img.onerror=()=>{
-      status.textContent='Unable to load this photograph.';
-    };
-
-    img.src=reader.result;
+    activePreset = "lumen35";
+    updatePresetButtons();
+    renderPreview();
   };
+  image.onerror = () => alert("Unable to open this photo. Please try another image.");
+  image.src = currentObjectUrl;
 
-  reader.readAsDataURL(file);
-
-  // Allows choosing the same file again
-  photoInput.value='';
+  // Allow selecting the same file again.
+  fileInput.value = "";
 });
 
-// Preset selection
-document.querySelectorAll('.preset').forEach(btn=>{
-  btn.addEventListener('click',()=>{
-    if(!original){
-      status.textContent='Upload a photograph first.';
+document.querySelectorAll(".preset").forEach(button => {
+  button.addEventListener("click", () => {
+    if (!sourceImage) {
+      fileInput.click();
       return;
     }
-
-    currentPreset=btn.dataset.preset;
-
-    document.querySelectorAll('.preset').forEach(b=>{
-      b.classList.remove('active');
-    });
-
-    btn.classList.add('active');
-    render();
+    activePreset = button.dataset.preset;
+    updatePresetButtons();
+    renderPreview();
   });
 });
 
-// Hold directly on photograph to compare
-function showOriginal(){
-  if(!original||comparing)return;
-
-  comparing=true;
-  renderVersion++;
-  preview.src=originalUrl;
+function updatePresetButtons() {
+  document.querySelectorAll(".preset").forEach(button => {
+    button.classList.toggle("active", button.dataset.preset === activePreset);
+  });
 }
 
-function showEdited(){
-  if(!original||!comparing)return;
-
-  comparing=false;
-  render();
+function getDimensions(maxSide) {
+  const ratio = Math.min(1, maxSide / Math.max(originalWidth, originalHeight));
+  return {
+    width: Math.max(1, Math.round(originalWidth * ratio)),
+    height: Math.max(1, Math.round(originalHeight * ratio))
+  };
 }
 
-preview.addEventListener('pointerdown',e=>{
-  if(!original)return;
+function drawOriginal(targetCanvas, maxSide) {
+  const d = getDimensions(maxSide);
+  targetCanvas.width = d.width;
+  targetCanvas.height = d.height;
+  const targetCtx = targetCanvas.getContext("2d");
+  targetCtx.drawImage(sourceImage, 0, 0, d.width, d.height);
+}
 
-  e.preventDefault();
+function analyzeScene(data) {
+  let r = 0, g = 0, b = 0, count = 0;
+  const step = Math.max(4, Math.floor(data.length / 12000 / 4) * 4);
 
-  try{
-    preview.setPointerCapture(e.pointerId);
-  }catch(err){}
-
-  showOriginal();
-});
-
-preview.addEventListener('pointerup',showEdited);
-preview.addEventListener('pointercancel',showEdited);
-preview.addEventListener('lostpointercapture',showEdited);
-
-preview.addEventListener('contextmenu',e=>{
-  e.preventDefault();
-});
-
-// Export edited photograph
-document.getElementById('saveBtn').addEventListener('click',()=>{
-  if(!original){
-    status.textContent='Upload a photograph first.';
-    return;
+  for (let i = 0; i < data.length; i += step) {
+    r += data[i];
+    g += data[i + 1];
+    b += data[i + 2];
+    count++;
   }
 
-  if(comparing)showEdited();
+  r /= count;
+  g /= count;
+  b /= count;
 
-  status.textContent='Preparing your photograph...';
+  const brightness = (r * 0.2126 + g * 0.7152 + b * 0.0722) / 255;
+  const warmth = (r - b) / 255;
 
-  canvas.toBlob(blob=>{
-    if(!blob){
-      status.textContent='Export failed. Please try again.';
-      return;
+  // A subtle scene estimate, not a strict indoor/outdoor classifier.
+  return {
+    brightness,
+    warmth,
+    indoor: brightness < 0.43 || (brightness < 0.55 && warmth > 0.035)
+  };
+}
+
+function smoothstep(a, b, x) {
+  const t = Math.max(0, Math.min(1, (x - a) / (b - a)));
+  return t * t * (3 - 2 * t);
+}
+
+function filmCurve(x, amount) {
+  const toe = 0.035 * (1 - smoothstep(0, 0.3, x));
+  const shoulder = 0.055 * smoothstep(0.68, 1, x);
+  const contrast = (x - 0.5) * (1 + amount);
+  return Math.max(0, Math.min(1, 0.5 + contrast - toe - shoulder));
+}
+
+function processImage(targetCanvas, presetName, maxSide) {
+  if (!sourceImage) return;
+
+  const d = getDimensions(maxSide);
+  targetCanvas.width = d.width;
+  targetCanvas.height = d.height;
+
+  const targetCtx = targetCanvas.getContext("2d", { willReadFrequently: true });
+  targetCtx.drawImage(sourceImage, 0, 0, d.width, d.height);
+
+  const imageData = targetCtx.getImageData(0, 0, d.width, d.height);
+  const pixels = imageData.data;
+  const base = settings[presetName];
+
+  // Estimate scene using a smaller sample.
+  const scene = analyzeScene(pixels);
+
+  let p = { ...base };
+
+  if (presetName === "lumen35") {
+    if (scene.indoor) {
+      p.exposure *= 1.035;
+      p.contrast *= 0.97;
+      p.warmth += 0.018;
+      p.shadowCool *= 0.65;
+      p.highlightWarm *= 0.8;
+      p.vignette *= 0.88;
+    } else {
+      p.exposure *= 0.99;
+      p.contrast *= 1.025;
+      p.saturation *= 0.985;
+      p.highlightWarm += 0.008;
     }
+  }
 
-    const url=URL.createObjectURL(blob);
-    const link=document.createElement('a');
+  const cx = (d.width - 1) / 2;
+  const cy = (d.height - 1) / 2;
+  const maxDist = Math.sqrt(cx * cx + cy * cy) || 1;
+  const grainStrength = p.grain * 255;
 
-    link.href=url;
-    link.download='LUMEN-'+currentPreset+'.jpg';
+  // Deterministic, spatially varying grain.
+  let seed = 918273;
+  function random() {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed / 4294967296;
+  }
 
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
+  // Grain field is sampled at a lower spatial frequency for a more organic feel.
+  const grainW = Math.max(1, Math.ceil(d.width / 2));
+  const grainH = Math.max(1, Math.ceil(d.height / 2));
+  const grainMap = new Float32Array(grainW * grainH);
+  for (let i = 0; i < grainMap.length; i++) {
+    grainMap[i] = (random() + random() + random() - 1.5) * 1.15;
+  }
 
-    setTimeout(()=>URL.revokeObjectURL(url),10000);
+  for (let y = 0; y < d.height; y++) {
+    for (let x = 0; x < d.width; x++) {
+      const i = (y * d.width + x) * 4;
+      let r = pixels[i] / 255;
+      let g = pixels[i + 1] / 255;
+      let b = pixels[i + 2] / 255;
 
-    status.textContent=
-      'Export complete · Check your downloads or save to Photos.';
-  },'image/jpeg',.96);
+      const lum = r * 0.2126 + g * 0.7152 + b * 0.0722;
+
+      // Exposure and gentle film-like contrast.
+      r *= p.exposure;
+      g *= p.exposure;
+      b *= p.exposure;
+
+      r = 0.5 + (r - 0.5) * p.contrast;
+      g = 0.5 + (g - 0.5) * p.contrast;
+      b = 0.5 + (b - 0.5) * p.contrast;
+
+      r = filmCurve(Math.max(0, Math.min(1, r)), p.curve);
+      g = filmCurve(Math.max(0, Math.min(1, g)), p.curve);
+      b = filmCurve(Math.max(0, Math.min(1, b)), p.curve);
+
+      // Warm highlights and slightly cooler shadows.
+      const highlight = smoothstep(0.48, 0.92, lum);
+      const shadow = 1 - smoothstep(0.08, 0.52, lum);
+
+      r += p.warmth * 0.60 + highlight * p.highlightWarm * 0.8;
+      g += p.warmth * 0.16 + highlight * p.highlightWarm * 0.18;
+      b -= p.warmth * 0.48;
+      r -= shadow * p.shadowCool * 0.35;
+      b += shadow * p.shadowCool;
+
+      // Saturation.
+      const gray = r * 0.2126 + g * 0.7152 + b * 0.0722;
+      r = gray + (r - gray) * p.saturation;
+      g = gray + (g - gray) * p.saturation;
+      b = gray + (b - gray) * p.saturation;
+
+      // Film fade, especially in the darkest values.
+      const fadeAmount = p.fade * (1 - smoothstep(0.04, 0.5, lum));
+      r += fadeAmount * 0.95;
+      g += fadeAmount * 0.88;
+      b += fadeAmount * 0.72;
+
+      // Soft vignette.
+      const dx = (x - cx) / maxDist;
+      const dy = (y - cy) / maxDist;
+      const distance = Math.sqrt(dx * dx + dy * dy);
+      const vignette = 1 - p.vignette * Math.pow(Math.max(0, distance * 1.65), 2);
+      r *= vignette;
+      g *= vignette;
+      b *= vignette;
+
+      // Luminance-aware grain.
+      const grainIndex = Math.min(grainMap.length - 1,
+        Math.floor(y / 2) * grainW + Math.floor(x / 2));
+      const grain = grainMap[grainIndex] * grainStrength *
+        (0.55 + (1 - Math.abs(lum - 0.48)) * 0.45);
+
+      r += grain / 255;
+      g += grain / 255;
+      b += grain / 255;
+
+      pixels[i] = Math.round(Math.max(0, Math.min(1, r)) * 255);
+      pixels[i + 1] = Math.round(Math.max(0, Math.min(1, g)) * 255);
+      pixels[i + 2] = Math.round(Math.max(0, Math.min(1, b)) * 255);
+    }
+  }
+
+  targetCtx.putImageData(imageData, 0, 0);
+}
+
+function renderPreview() {
+  if (!sourceImage) return;
+
+  loading.style.display = "block";
+
+  // Yield briefly so the interface can update before processing.
+  requestAnimationFrame(() => {
+    try {
+      processImage(canvas, activePreset, 1500);
+      previewLabel.textContent = "LUMEN " + activePreset.toUpperCase();
+    } catch (error) {
+      console.error(error);
+      alert("Something went wrong while developing this photo.");
+    } finally {
+      loading.style.display = "none";
+    }
+  });
+}
+
+function showOriginal() {
+  if (!sourceImage || isComparing) return;
+  isComparing = true;
+  drawOriginal(canvas, 1500);
+  previewLabel.textContent = "ORIGINAL";
+  compareHint.textContent = "ORIGINAL PHOTO";
+}
+
+function showEdited() {
+  if (!sourceImage || !isComparing) return;
+  isComparing = false;
+  renderPreview();
+  compareHint.textContent = "PRESS AND HOLD THE PHOTO TO COMPARE";
+}
+
+canvas.addEventListener("pointerdown", (event) => {
+  if (!sourceImage) return;
+  event.preventDefault();
+  showOriginal();
+  try { canvas.setPointerCapture(event.pointerId); } catch (e) {}
+});
+
+canvas.addEventListener("pointerup", showEdited);
+canvas.addEventListener("pointercancel", showEdited);
+canvas.addEventListener("lostpointercapture", showEdited);
+canvas.addEventListener("contextmenu", event => event.preventDefault());
+
+saveBtn.addEventListener("click", async () => {
+  if (!sourceImage) return;
+
+  saveBtn.disabled = true;
+  saveBtn.textContent = "DEVELOPING...";
+
+  try {
+    // High-quality export. The original is never overwritten.
+    const exportCanvas = document.createElement("canvas");
+    processImage(exportCanvas, activePreset, 3200);
+
+    const blob = await new Promise(resolve =>
+      exportCanvas.toBlob(resolve, "image/jpeg", 0.94)
+    );
+
+    if (!blob) throw new Error("Could not create image.");
+
+    const file = new File([blob], "LUMEN-" + activePreset + ".jpg", {
+      type: "image/jpeg"
+    });
+
+    // On supported phones, open the native share sheet.
+    // On iPhone, choose Save Image to add it to Photos.
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({
+        files: [file],
+        title: "LUMEN Studio",
+        text: "My photograph, developed with LUMEN Studio."
+      });
+    } else {
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = file.name;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 3000);
+    }
+  } catch (error) {
+    if (error.name !== "AbortError") {
+      console.error(error);
+      alert("Unable to save this photo. Please try again.");
+    }
+  } finally {
+    saveBtn.disabled = false;
+    saveBtn.textContent = "↓ SAVE PHOTO";
+  }
 });
 </script>
-
 </body>
 </html>
